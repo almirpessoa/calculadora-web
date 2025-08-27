@@ -1,7 +1,7 @@
 let runningTotal = 0;
 let buffer = "0";
 let previousOperator = null;
-let shouldResetBuffer = false; // 👉 flag para limpar o buffer só depois
+let shouldResetBuffer = false; 
 
 const screen = document.querySelector('.screen');
 
@@ -38,7 +38,6 @@ function handleSymbol(symbol) {
             flushOperation(parseInt(buffer));
             previousOperator = null;
             buffer = runningTotal.toString();
-            // ❌ NÃO zera o runningTotal
             break;
         case '←':
             if (buffer.length === 1) {
@@ -68,7 +67,7 @@ function handleMath(symbol) {
     }
 
     previousOperator = symbol;
-    shouldResetBuffer = true; // 👉 ativa limpeza ao digitar o próximo número
+    shouldResetBuffer = true; 
 }
 
 function flushOperation(intBuffer) {
@@ -92,5 +91,5 @@ function init() {
         });
 }
 
-init();
+init()
 
